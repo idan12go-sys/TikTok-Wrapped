@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111018">
+<title>loop. — TikTok Year in Review</title>
+<style>
+:root{
+  --bg:#111018;--panel:#1b1924;--panel2:#211e2c;--white:#fffaff;--muted:#b9b3c5;--soft:#878193;
+  --pink:#ff5c98;--violet:#a37aff;--cyan:#58e4e2;--yellow:#ffd66e;--green:#70e4b5;
+  --line:#ffffff19;--shadow:0 28px 90px #05040b88;--radius:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;min-height:100vh;overflow-x:hidden;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0}
+button,input{font:inherit}button{cursor:pointer}
+::selection{background:#ff5c9866;color:#fff}
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 12% 8%,#6c2e7650 0,transparent 35%),radial-gradient(ellipse at 90% 80%,#235b7750 0,transparent 33%),#111018}
+.ambient:before,.ambient:after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.25;animation:drift 18s ease-in-out infinite alternate}
+.ambient:before{width:390px;height:390px;background:#ef438b;left:-180px;top:24%}
+.ambient:after{width:430px;height:430px;background:#6545e7;right:-210px;bottom:4%;animation-delay:-8s}
+.landing-view,.dashboard-view{position:relative;z-index:1}
+.is-hidden{display:none!important}
+.topbar{height:82px;max-width:1400px;margin:0 auto;padding:0 42px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff13}
+.brand{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:1000;letter-spacing:-1.5px}
+.brandmark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--pink),var(--violet) 58%,var(--cyan));box-shadow:0 8px 26px #da4f9e55}
+.brandmark svg{width:20px;height:20px}
+.private-note{display:flex;align-items:center;gap:9px;color:#d8d1e1;font-size:12px;font-weight:650;letter-spacing:.01em}
+.private-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}
+.landing-main{min-height:calc(100svh - 82px);display:grid;place-items:center;padding:54px 24px 74px}
+.upload-wrap{width:min(100%,760px);text-align:center;animation:riseIn .9s cubic-bezier(.2,.8,.2,1) both}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:#e2d4ff;font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.eyebrow:before,.eyebrow:after{content:"";height:1px;width:25px;background:linear-gradient(90deg,transparent,var(--pink))}
+.eyebrow:after{background:linear-gradient(90deg,var(--cyan),transparent)}
+.landing-title{font-size:clamp(48px,8vw,92px);line-height:.99;letter-spacing:-.035em;font-weight:1000;line-height:1.06;margin:25px auto 17px;max-width:850px}
+.gradient-text{background:linear-gradient(105deg,#ff85b2 4%,#c4a0ff 48%,#72eeee 96%);background-clip:text;-webkit-background-clip:text;color:transparent}
+.landing-copy{max-width:590px;margin:0 auto;color:#c5bfd0;font-size:16px;line-height:1.8;letter-spacing:.005em}
+.upload-card{position:relative;margin:40px auto 0;padding:13px;border-radius:30px;background:linear-gradient(135deg,#ff5c9828,#a37aff22,#58e4e21c);box-shadow:0 24px 80px #0006;isolation:isolate}
+.upload-card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(120deg,#ff76adbb,#b99affaa,#64e5e4bb);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;animation:borderGlow 5s linear infinite}
+.dropzone{width:100%;min-height:220px;border:0;border-radius:21px;padding:35px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#211d2a,#171520);color:var(--white);transition:transform .3s ease,background .3s ease;position:relative;overflow:hidden}
+.dropzone:before{content:"";position:absolute;width:340px;height:340px;top:-245px;right:-100px;border-radius:50%;background:#a37aff44;filter:blur(50px);transition:transform .6s ease}
+.dropzone:after{content:"";position:absolute;width:270px;height:270px;bottom:-215px;left:-100px;border-radius:50%;background:#ff5c9840;filter:blur(50px)}
+.dropzone:hover,.dropzone.drag{transform:translateY(-3px);background:linear-gradient(145deg,#282236,#1b1926)}
+.dropzone:hover:before,.dropzone.drag:before{transform:translate(-35px,25px) scale(1.2)}
+.upload-icon{width:70px;height:70px;border-radius:23px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,var(--pink),var(--violet) 70%,#7567ff);box-shadow:0 12px 35px #b249b966;margin-bottom:21px;position:relative;z-index:1;animation:iconBob 3.2s ease-in-out infinite}
+.upload-icon svg{width:32px;height:32px}
+.drop-title{position:relative;z-index:1;font-size:clamp(20px,3vw,26px);font-weight:950;letter-spacing:-.04em;line-height:1.35}
+.drop-sub{position:relative;z-index:1;margin-top:9px;color:#bcb5c9;font-size:14px;line-height:1.65;letter-spacing:.01em}
+.file-types{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:23px}
+.file-types span{padding:7px 12px;border:1px solid #ffffff22;border-radius:100px;background:#ffffff0a;color:#e5dfee;font-size:10px;font-weight:850;letter-spacing:.1em}
+.file-input{display:none}
+.privacy{display:flex;align-items:center;justify-content:center;gap:9px;margin:20px auto 0;color:#a8a1b4;font-size:12px;line-height:1.6;letter-spacing:.01em}
+.privacy svg{flex:0 0 auto;color:var(--green)}
+.loading{display:none;width:min(100%,400px);height:4px;border-radius:20px;margin:22px auto 0;background:#ffffff19;overflow:hidden}
+.loading.show{display:block}
+.loading:after{content:"";display:block;width:38%;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--pink),var(--violet),var(--cyan));animation:loading 1.2s ease-in-out infinite}
+.status{min-height:23px;margin:13px 0 0;color:#c8c0d2;font-size:13px;line-height:1.55}
+
+/* Interactive annual-recap experience */
+.report-topbar{position:sticky;top:0;z-index:20;background:#111018e8;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff15}
+.report-topinner{max-width:1250px;margin:auto;padding:0 38px;height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{flex-shrink:0}
+.report-actions{display:flex;gap:10px;align-items:center}
+.action-btn{border:1px solid #ffffff24;background:#ffffff0b;color:#fff;border-radius:12px;padding:11px 16px;font-size:12px;font-weight:850;letter-spacing:.01em;transition:transform .2s,background .2s,border-color .2s}
+.action-btn:hover{transform:translateY(-2px);background:#ffffff16;border-color:#ffffff55}
+.action-btn.primary-action{background:#fff;color:#17131d;border-color:#fff}
+.story-progress-wrap{max-width:1250px;padding:0 38px 13px;margin:auto;display:flex;align-items:center;gap:15px}
+.story-step{font-size:10px;white-space:nowrap;color:#aaa2b7;font-weight:850;letter-spacing:.13em;text-transform:uppercase;min-width:88px}
+.story-progress{height:4px;background:#ffffff16;border-radius:99px;overflow:hidden;flex:1}
+.story-progress-fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--pink),var(--violet),var(--cyan));box-shadow:0 0 16px #b77dff77;transition:width .65s cubic-bezier(.2,.8,.2,1)}
+.report-content{width:min(100%,1180px);margin:0 auto;padding:34px 38px 68px}
+.story-stage{min-height:clamp(500px,calc(100svh - 190px),790px);display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate}
+.story-stage:before{content:"";position:absolute;z-index:-2;width:min(70vw,650px);height:min(70vw,650px);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#a35df12b,transparent 68%);filter:blur(12px);pointer-events:none}
+.slide-card{position:relative;overflow:hidden;min-height:480px;border-radius:34px;padding:clamp(30px,6vw,76px);border:1px solid #ffffff20;background:linear-gradient(145deg,#211e2b 0%,#181620 75%);box-shadow:0 35px 100px #0007;isolation:isolate;animation:slideEnter .72s cubic-bezier(.16,1,.3,1) both}
+.slide-card:before{content:"";position:absolute;z-index:-1;width:480px;height:480px;border-radius:50%;right:-210px;top:-265px;border:1px solid #ffffff24;box-shadow:0 0 0 28px #ffffff08,0 0 0 62px #ffffff05,0 0 0 100px #ffffff03;animation:orbitSlow 34s linear infinite}
+.slide-card:after{content:"";position:absolute;z-index:-1;width:300px;height:300px;left:-190px;bottom:-220px;border-radius:50%;background:#ff5c9822;filter:blur(30px)}
+.slide-card.cover{background:linear-gradient(125deg,#f25091 0%,#9c5ced 53%,#277fb8 100%);border-color:#ffffff48}
+.slide-card.cover:before{border-color:#ffffff5c;box-shadow:0 0 0 34px #ffffff15,0 0 0 74px #ffffff0d,0 0 0 120px #ffffff08}
+.slide-card.cover:after{background:#ffe0714d;width:380px;height:380px;filter:blur(8px)}
+.slide-card.accent-cyan{background:linear-gradient(135deg,#11464d,#19202b 68%)}
+.slide-card.accent-pink{background:linear-gradient(135deg,#57223f,#211a2b 72%)}
+.slide-card.accent-gold{background:linear-gradient(135deg,#57401a,#211e2b 72%)}
+.slide-card.accent-violet{background:linear-gradient(135deg,#39215e,#1d192b 72%)}
+.slide-kicker{font-size:11px;line-height:1.5;font-weight:950;letter-spacing:.2em;color:#d9c5ff;text-transform:uppercase;margin-bottom:17px;display:flex;align-items:center;gap:10px}
+.slide-kicker:before{content:"";width:23px;height:2px;border-radius:5px;background:linear-gradient(90deg,var(--pink),var(--cyan))}
+.cover .slide-kicker{color:#fff}
+.slide-title{font-size:clamp(38px,6.3vw,76px);line-height:1.05;letter-spacing:-.045em;font-weight:1000;margin:0;max-width:930px;text-wrap:balance}
+.slide-title .gradient-text{background:linear-gradient(100deg,#ff9cbe,#e2c6ff 55%,#9bffff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.slide-copy{font-size:clamp(14px,1.6vw,18px);line-height:1.8;color:#c4bdcf;max-width:700px;margin:21px 0 0;letter-spacing:.005em}
+.cover .slide-copy{color:#fffE}
+.slide-main-number{font-size:clamp(76px,15vw,170px);line-height:.95;letter-spacing:-.085em;font-weight:1000;margin:44px 0 8px;text-shadow:0 12px 55px #0003;font-variant-numeric:tabular-nums;position:relative;display:inline-flex;align-items:baseline;gap:8px}
+.slide-main-number small{font-size:clamp(16px,2vw,22px);letter-spacing:.04em;font-weight:850;text-transform:uppercase}
+.number-caption{font-size:14px;line-height:1.7;color:#e7deee;max-width:530px;margin-top:17px}
+.number-glow{position:absolute;z-index:-1;width:210px;height:210px;left:22%;top:35%;border-radius:50%;background:#f75b9b55;filter:blur(65px);animation:breathe 3.2s ease-in-out infinite}
+.slide-stamp{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid #ffffff32;border-radius:99px;background:#ffffff10;color:#fff;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-top:29px;animation:stampIn .8s .55s both}
+.big-category{display:flex;align-items:center;gap:25px;margin-top:45px;flex-wrap:wrap}
+.big-category-icon{width:92px;height:92px;border-radius:27px;display:grid;place-items:center;font-size:42px;background:#ffffff14;border:1px solid #ffffff28;box-shadow:0 15px 50px #0003;animation:iconFloat 3.2s ease-in-out infinite}
+.big-category-name{font-size:clamp(31px,5vw,58px);line-height:1.1;font-weight:1000;letter-spacing:-.04em;overflow-wrap:anywhere}
+.big-category-count{font-size:clamp(17px,2.2vw,23px);font-weight:800;color:#eee5f6;margin-top:10px}
+.teaser-line{display:flex;align-items:center;gap:12px;color:#e6d9ef;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-top:40px}
+.teaser-line:before{content:"";width:34px;height:1px;background:var(--cyan)}
+.search-reveal{margin-top:43px;max-width:900px}
+.search-term{font-size:clamp(36px,7.5vw,88px);line-height:1.08;letter-spacing:-.05em;font-weight:1000;overflow-wrap:anywhere;text-shadow:0 8px 40px #0005;filter:blur(13px);opacity:0;transform:translateY(18px) scale(.96);animation:termReveal 1.35s .35s cubic-bezier(.16,1,.3,1) forwards}
+.search-count{color:#e9dcf6;font-size:16px;font-weight:850;margin-top:17px;opacity:0;animation:riseIn .7s 1.25s forwards}
+.search-runner{display:flex;flex-wrap:wrap;gap:10px;margin-top:33px}
+.search-chip{border:1px solid #ffffff2b;background:#ffffff0b;padding:10px 14px;border-radius:12px;color:#ddd4e7;font-size:12px;line-height:1.5;max-width:100%;overflow-wrap:anywhere;opacity:0;animation:chipIn .55s calc(1.4s + var(--delay)) cubic-bezier(.2,.8,.2,1) forwards}
+.search-chip strong{color:#fff;margin-right:7px}
+.chart-wrap{margin-top:48px;border:1px solid #ffffff23;background:#08070d30;border-radius:24px;padding:25px 25px 20px;position:relative;overflow:hidden}
+.chart-months{height:230px;display:flex;align-items:stretch;gap:clamp(7px,1.7vw,18px);padding-top:12px}
+.month-col{height:100%;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:11px}
+.month-track{height:178px;width:100%;display:flex;align-items:end;justify-content:center;border-radius:11px 11px 4px 4px;background:#ffffff09;overflow:hidden;position:relative}
+.month-bar{width:min(48px,84%);height:var(--bar-height);border-radius:10px 10px 3px 3px;background:linear-gradient(180deg,#78f2e7 0%,#a67bff 56%,#ff6b9e 100%);transform:scaleY(0);transform-origin:bottom;transition:transform 1.25s cubic-bezier(.16,1,.3,1);transition-delay:var(--delay);box-shadow:0 0 22px #9b7bff44}
+.chart-months.play .month-bar{transform:scaleY(1)}
+.month-col.best .month-track{background:#ffffff18;box-shadow:0 0 24px #ffd66e25}
+.month-col.best .month-label{color:#ffe27f}
+.month-label{font-size:11px;color:#b7aec2;font-weight:850}
+.chart-highlight{font-size:12px;color:#e1d8ec;line-height:1.7;margin-top:15px}
+.chart-highlight strong{color:#ffe17d}
+.rank-reveal-list{display:grid;gap:14px;margin-top:35px;max-width:790px}
+.rank-reveal-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 17px;border:1px solid #ffffff19;background:#ffffff08;border-radius:15px;opacity:0;transform:translateY(18px);animation:rankIn .65s calc(.25s + var(--delay)) cubic-bezier(.2,.8,.2,1) forwards}
+.rank-badge{font-size:14px;font-weight:1000;color:#cfc2e1}
+.rank-name{font-size:14px;line-height:1.45;font-weight:900;overflow-wrap:anywhere}
+.rank-track{height:6px;border-radius:99px;background:#ffffff15;overflow:hidden;margin-top:9px}
+.rank-fill{width:var(--rank-width);height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--pink),var(--violet),var(--cyan));transform:scaleX(0);transform-origin:left;animation:barGrow 1.1s calc(.48s + var(--delay)) cubic-bezier(.16,1,.3,1) forwards}
+.rank-value{font-size:13px;font-weight:950;color:#f1e9f7;white-space:nowrap;font-variant-numeric:tabular-nums}
+.persona-display{margin-top:44px;padding:clamp(25px,4vw,42px);border-radius:26px;background:linear-gradient(120deg,#ed5292,#9959e8 57%,#317cb9);position:relative;overflow:hidden;box-shadow:0 25px 70px #0004;animation:personaPop .8s .15s both}
+.persona-display:after{content:"✦";position:absolute;right:8%;bottom:-35px;font-size:clamp(120px,20vw,220px);color:#ffffff22;animation:sparkle 3.2s ease-in-out infinite}
+.persona-label{font-size:10px;font-weight:950;letter-spacing:.2em;color:#fff;text-transform:uppercase}
+.persona-name{font-size:clamp(39px,6vw,68px);font-weight:1000;line-height:1.04;letter-spacing:-.05em;margin-top:22px;max-width:750px;position:relative;z-index:1}
+.persona-description{font-size:15px;line-height:1.75;color:#fffE;max-width:650px;margin-top:15px;position:relative;z-index:1}
+.slide-bottom-note{font-size:11px;line-height:1.7;color:#9f97ad;margin-top:28px;letter-spacing:.02em}
+.story-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:27px 4px 0}
+.nav-left{display:flex;align-items:center;gap:10px;color:#8f879d;font-size:11px;font-weight:750}
+.nav-btn{min-width:132px;border:1px solid #ffffff25;border-radius:15px;padding:15px 22px;background:#ffffff0c;color:#fff;font-size:13px;font-weight:950;letter-spacing:.02em;display:inline-flex;align-items:center;justify-content:center;gap:12px;transition:transform .22s,background .22s,box-shadow .22s,border-color .22s}
+.nav-btn:hover{transform:translateY(-3px);background:#ffffff17;border-color:#ffffff55;box-shadow:0 13px 30px #0004}
+.nav-btn:active{transform:translateY(0) scale(.98)}
+.nav-btn.next{background:linear-gradient(105deg,#ff5c98,#a276f3 60%,#5aafe4);border:0;box-shadow:0 12px 32px #a450b844;padding:16px 25px}
+.nav-btn.next:hover{box-shadow:0 16px 40px #a450b877;filter:saturate(1.15)}
+.nav-btn:disabled{opacity:.3;cursor:default;transform:none;box-shadow:none}
+.nav-btn .arrow{font-size:18px;transition:transform .2s}.nav-btn.next:hover .arrow{transform:translateX(4px)}
+.final-summary{animation:slideEnter .8s cubic-bezier(.16,1,.3,1) both}
+.final-hero{border-radius:30px;padding:clamp(27px,5vw,55px);background:linear-gradient(120deg,#ec4d91,#9a5ce9 55%,#3484be);position:relative;overflow:hidden;box-shadow:0 28px 80px #0005}
+.final-hero:before{content:"";position:absolute;width:480px;height:480px;right:-180px;top:-260px;border-radius:50%;border:1px solid #ffffff55;box-shadow:0 0 0 32px #ffffff13,0 0 0 70px #ffffff0a;animation:orbitSlow 30s linear infinite}
+.final-kicker{font-size:10px;font-weight:950;letter-spacing:.22em;color:#fff;position:relative}
+.final-title{font-size:clamp(38px,6vw,72px);line-height:1.04;letter-spacing:-.045em;font-weight:1000;margin:17px 0 10px;position:relative}
+.final-subtitle{font-size:14px;line-height:1.75;color:#fffE;position:relative;max-width:700px}
+.final-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:23px;position:relative}
+.final-stat{padding:18px 19px;border-radius:17px;background:#160f2540;border:1px solid #ffffff35;backdrop-filter:blur(8px);animation:rankIn .65s calc(.2s + var(--delay)) both}
+.final-stat-label{font-size:9px;font-weight:950;letter-spacing:.13em;color:#fffC;text-transform:uppercase}
+.final-stat-value{font-size:clamp(26px,4vw,43px);line-height:1.1;font-weight:1000;letter-spacing:-.04em;margin-top:11px;font-variant-numeric:tabular-nums}
+.final-section{margin-top:36px}
+.final-section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:15px}
+.final-section-title{font-size:clamp(21px,3.4vw,30px);font-weight:950;letter-spacing:-.025em;margin:0}
+.final-section-copy{font-size:12px;line-height:1.65;color:#a9a1b5;margin:7px 0 0}
+.final-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.highlight-card{min-height:142px;padding:19px;border:1px solid #ffffff1d;border-radius:19px;background:linear-gradient(145deg,#211e2b,#191722);position:relative;overflow:hidden}
+.highlight-label{font-size:9px;letter-spacing:.14em;color:#bdb3cb;font-weight:900;text-transform:uppercase}
+.highlight-value{font-size:clamp(19px,2.6vw,27px);font-weight:1000;line-height:1.2;letter-spacing:-.025em;margin-top:17px;overflow-wrap:anywhere}
+.highlight-note{font-size:11px;line-height:1.55;color:#aaa1b5;margin-top:8px}
+.final-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.final-category{display:flex;align-items:center;gap:12px;min-width:0;width:100%;text-align:left;padding:15px 16px;border:1px solid #ffffff1c;border-radius:16px;background:#201d29;color:#fff;transition:transform .22s,border-color .22s,background .22s;animation:rankIn .55s calc(.04s * var(--i)) both}
+.final-category:hover{transform:translateY(-3px);border-color:#ffffff55;background:#2a2536}
+.final-cat-icon{width:34px;height:34px;border-radius:11px;background:#ffffff0d;display:grid;place-items:center;font-size:17px;flex-shrink:0}
+.final-cat-text{display:block;min-width:0;flex:1}
+.final-cat-name{display:block;font-size:11px;line-height:1.4;color:#d0c8d8;font-weight:800;overflow-wrap:anywhere}
+.final-cat-count{display:block;font-size:17px;font-weight:1000;margin-top:3px;font-variant-numeric:tabular-nums}
+.final-cat-arrow{color:#9c93a7;font-size:17px}
+.final-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:38px;padding-top:24px;border-top:1px solid #ffffff1a}
+.final-bottom-note{font-size:11px;line-height:1.7;color:#9890a3;max-width:520px}
+.final-buttons{display:flex;gap:10px;flex-wrap:wrap}
+.final-buttons .nav-btn{min-width:0}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:#08070de8;backdrop-filter:blur(18px);padding:22px;align-items:center;justify-content:center}
+.modal.open{display:flex;animation:fadeIn .2s ease}
+.modal-card{width:min(100%,940px);max-height:min(88svh,900px);overflow:hidden;border:1px solid #ffffff26;border-radius:24px;background:#191722;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.modal-head{padding:23px 25px;border-bottom:1px solid #ffffff18;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.modal-head h3{font-size:23px;line-height:1.2;letter-spacing:-.04em;margin:0}
+.modal-head p{font-size:12px;line-height:1.5;color:var(--muted);margin:7px 0 0}
+.close-btn{border:1px solid #ffffff24;background:#ffffff0b;color:#fff;border-radius:11px;width:40px;height:40px;font-size:22px}
+.modal-tools{padding:14px 22px;border-bottom:1px solid #ffffff18;display:flex;gap:10px;align-items:center}
+.modal-tools input{flex:1;min-width:0;background:#100e16;border:1px solid #ffffff24;color:#fff;padding:13px 14px;border-radius:12px;outline:none;font-size:13px}
+.modal-tools input:focus{border-color:var(--pink)}
+.record-list{padding:16px 22px 24px;overflow:auto}
+.record-item{border:1px solid #ffffff17;border-radius:14px;padding:15px 16px;margin-bottom:10px;background:#ffffff05}
+.record-top{display:flex;justify-content:space-between;gap:15px;align-items:start}
+.record-title{font-size:13px;line-height:1.6;font-weight:850;overflow-wrap:anywhere}
+.record-date{color:#aaa2b5;font-size:11px;white-space:nowrap;line-height:1.6}
+.record-details{font-size:11px;color:#bfb8cb;margin-top:12px;cursor:pointer}
+.record-raw{margin-top:10px;color:#c9c2d2;font:11px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#100e16;border-radius:9px;padding:12px;max-height:180px;overflow:auto}
+.toast{position:fixed;z-index:60;left:50%;bottom:25px;transform:translate(-50%,18px);background:#fff;color:#17131c;padding:13px 18px;border-radius:13px;font-size:12px;line-height:1.4;font-weight:900;box-shadow:0 15px 45px #0008;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes slideEnter{0%{opacity:0;transform:translateY(34px) scale(.975);filter:blur(7px)}100%{opacity:1;transform:none;filter:blur(0)}}
+@keyframes orbitSlow{to{transform:rotate(360deg)}}
+@keyframes breathe{0%,100%{opacity:.65;transform:scale(.85)}50%{opacity:1;transform:scale(1.18)}}
+@keyframes stampIn{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes iconFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes termReveal{0%{opacity:0;filter:blur(15px);transform:translateY(19px) scale(.94)}55%{opacity:1;filter:blur(1px)}100%{opacity:1;filter:blur(0);transform:none}}
+@keyframes chipIn{to{opacity:1;transform:translateY(0)}}
+@keyframes rankIn{to{opacity:1;transform:none}}
+@keyframes barGrow{to{transform:scaleX(1)}}
+@keyframes personaPop{0%{opacity:0;transform:scale(.92) rotate(-1deg);filter:blur(8px)}100%{opacity:1;transform:none;filter:none}}
+@keyframes sparkle{0%,100%{opacity:.55;transform:scale(.9) rotate(0)}50%{opacity:1;transform:scale(1.12) rotate(12deg)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(40px,-35px,0) scale(1.12)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes iconBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-3deg)}}
+@keyframes borderGlow{0%,100%{filter:hue-rotate(0)}50%{filter:hue-rotate(35deg)}}
+@keyframes loading{0%{transform:translateX(-110%)}100%{transform:translateX(330%)}}
+@media(max-width:850px){.final-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.final-highlights{grid-template-columns:1fr 1fr}.report-content{padding-left:25px;padding-right:25px}}
+@media(max-width:650px){.topbar{height:68px;padding:0 20px}.brand{font-size:21px}.private-note{font-size:10px}.landing-main{min-height:calc(100svh - 68px);padding:43px 18px 52px}.landing-title{font-size:clamp(47px,12vw,72px);line-height:1.08;margin:22px auto 15px}.landing-copy{font-size:14px;line-height:1.75}.upload-card{margin-top:30px;padding:9px;border-radius:24px}.dropzone{min-height:210px;padding:28px 15px;border-radius:17px}.upload-icon{width:62px;height:62px;border-radius:20px}.drop-title{font-size:21px}.drop-sub{font-size:12px;max-width:340px}.privacy{font-size:11px;align-items:flex-start;max-width:360px}.report-topinner{height:66px;padding:0 16px}.report-topinner .brand{font-size:19px}.report-actions{gap:6px}.action-btn{padding:9px 10px;font-size:10px}.story-progress-wrap{padding:0 17px 11px;gap:9px}.story-step{font-size:9px;min-width:76px;letter-spacing:.08em}.report-content{padding:19px 15px 40px}.story-stage{min-height:0;justify-content:flex-start}.slide-card{min-height:540px;border-radius:25px;padding:29px 23px}.slide-title{font-size:clamp(37px,10.4vw,58px);line-height:1.08}.slide-copy{font-size:14px;line-height:1.72;margin-top:17px}.slide-main-number{font-size:clamp(68px,20vw,112px);margin-top:43px}.slide-main-number small{font-size:13px}.big-category{gap:16px;margin-top:37px}.big-category-icon{width:72px;height:72px;border-radius:21px;font-size:32px}.big-category-name{font-size:clamp(28px,8vw,43px)}.big-category-count{font-size:16px}.search-term{font-size:clamp(37px,10vw,65px)}.search-reveal{margin-top:35px}.search-runner{gap:8px}.search-chip{font-size:11px;padding:9px 11px}.chart-wrap{margin-top:34px;padding:18px 12px 16px;border-radius:18px}.chart-months{height:195px;gap:5px}.month-track{height:145px}.month-label{font-size:9px}.chart-highlight{font-size:11px}.rank-reveal-list{gap:9px;margin-top:28px}.rank-reveal-row{grid-template-columns:30px minmax(0,1fr) auto;gap:9px;padding:12px 11px}.rank-name{font-size:12px}.rank-value{font-size:11px}.rank-badge{font-size:12px}.persona-display{margin-top:34px;padding:25px 21px;border-radius:22px}.persona-name{font-size:clamp(37px,10vw,53px);margin-top:19px}.persona-description{font-size:13px}.story-nav{padding:18px 1px 0;gap:10px}.nav-btn{min-width:108px;padding:14px 14px;font-size:12px}.nav-btn.next{padding:15px 17px}.nav-left{font-size:9px;gap:6px}.final-hero{border-radius:23px;padding:25px 22px}.final-title{font-size:clamp(37px,10vw,57px)}.final-subtitle{font-size:13px}.final-stats{gap:7px;margin-top:18px}.final-stat{padding:13px 11px;border-radius:13px}.final-stat-label{font-size:8px;letter-spacing:.08em}.final-stat-value{font-size:clamp(21px,6vw,30px)}.final-section{margin-top:28px}.final-section-head{align-items:start;flex-direction:column;gap:5px}.final-section-title{font-size:23px}.final-section-copy{font-size:11px}.final-highlights{grid-template-columns:1fr;gap:8px}.highlight-card{min-height:0;padding:15px 16px}.highlight-value{font-size:22px;margin-top:10px}.highlight-note{font-size:10px}.final-category-grid{grid-template-columns:1fr;gap:8px}.final-category{padding:13px 14px}.final-bottom{align-items:stretch;flex-direction:column;margin-top:27px;padding-top:20px}.final-buttons{width:100%}.final-buttons .nav-btn{flex:1}.modal{padding:8px}.modal-card{max-height:calc(100svh - 16px);border-radius:18px}.modal-head{padding:16px}.modal-head h3{font-size:19px}.modal-tools{padding:11px;gap:7px}.modal-tools input{padding:11px;font-size:12px}.record-list{padding:12px}.record-item{padding:12px}.record-title{font-size:12px}.record-date{font-size:10px}}
+@media(max-width:390px){.private-note{gap:6px;font-size:9px}.slide-card{padding:25px 19px;min-height:520px}.report-topinner{padding:0 12px}.report-actions{gap:5px}.action-btn{padding:8px 9px;font-size:9px}.story-progress-wrap{padding-left:13px;padding-right:13px}.report-content{padding-left:12px;padding-right:12px}.slide-main-number{font-size:68px}.final-stats{grid-template-columns:1fr 1fr}.final-stat:first-child{grid-column:1/-1}.rank-reveal-row{grid-template-columns:26px minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.search-term{filter:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<section class="landing-view" id="landingView">
+  <header class="topbar">
+    <div class="brand"><span class="brandmark"><svg viewBox="0 0 24 24" fill="none"><path d="M9 4v11.2a3.3 3.3 0 1 1-2.4-3.17V7.1l11-2.4v8.5a3.3 3.3 0 1 1-2.4-3.17V3.7L9 5.1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>loop<span style="color:var(--pink)">.</span></div>
+    <div class="private-note"><span class="private-dot"></span>Your data stays on your device</div>
+  </header>
+  <main class="landing-main">
+    <div class="upload-wrap">
+      <div class="eyebrow">YOUR YEAR, REPLAYED</div>
+      <h1 class="landing-title">Your TikTok year.<br><span class="gradient-text">All wrapped up.</span></h1>
+      <p class="landing-copy">A year of videos, likes, searches and little obsessions — turned into your own personal recap.</p>
+      <div class="upload-card">
+        <input class="file-input" type="file" id="fileInput" accept=".json,.txt,.zip,application/json,text/plain,application/zip" multiple>
+        <button class="dropzone" id="dropzone" type="button" aria-label="Choose your TikTok data file">
+          <span class="upload-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="drop-title">Choose your TikTok data file</span>
+          <span class="drop-sub">Click to browse, or drag your export here</span>
+          <span class="file-types"><span>ZIP</span><span>JSON</span><span>TXT</span></span>
+        </button>
+      </div>
+      <div class="privacy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.7 3 8.2 7 10 4-1.8 7-5.3 7-10V6l-7-3Z" stroke="currentColor" stroke-width="1.8"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Private and local. Your file is read in this browser and is never uploaded.</div>
+      <div class="loading" id="loading"></div>
+      <div class="status" id="status" aria-live="polite"></div>
+    </div>
+  </main>
+</section>
+
+
+<section class="dashboard-view is-hidden" id="dashboard">
+  <header class="report-topbar">
+    <div class="report-topinner">
+      <div class="brand"><span class="brandmark"><svg viewBox="0 0 24 24" fill="none"><path d="M9 4v11.2a3.3 3.3 0 1 1-2.4-3.17V7.1l11-2.4v8.5a3.3 3.3 0 1 1-2.4-3.17V3.7L9 5.1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>loop<span style="color:var(--pink)">.</span></div>
+      <div class="report-actions">
+        <button class="action-btn" id="exportData" type="button">↓ Export data</button>
+        <button class="action-btn primary-action" id="resetData" type="button">↻ New file</button>
+      </div>
+    </div>
+    <div class="story-progress-wrap"><span class="story-step" id="storyStep">Chapter 1 / 8</span><div class="story-progress"><div class="story-progress-fill" id="storyProgressFill"></div></div></div>
+  </header>
+  <main class="report-content">
+    <div class="story-stage" id="storyStage" aria-live="polite"></div>
+    <nav class="story-nav" id="storyNav" aria-label="Recap navigation">
+      <div class="nav-left" id="navHint">Take your time · Nothing moves ahead on its own</div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="nav-btn" id="prevSlide" type="button" disabled>← Back</button>
+        <button class="nav-btn next" id="nextSlide" type="button">Next <span class="arrow">→</span></button>
+      </div>
+    </nav>
+  </main>
+</section>
+<div class="modal" id="dataModal" aria-modal="true" role="dialog" aria-label="Data category records">
+  <div class="modal-card">
+    <div class="modal-head"><div><h3 id="dataModalTitle">Category</h3><p id="dataModalSub">Records found in your export</p></div><button class="close-btn" id="dataModalClose" type="button" aria-label="Close">×</button></div>
+    <div class="modal-tools"><input id="recordSearch" type="search" placeholder="Search within this category…"><button class="action-btn" id="downloadCategory" type="button">↓ CSV</button></div>
+    <div class="record-list" id="recordList"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+(() => {
+const $ = (s, root=document) => root.querySelector(s);
+const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+const fileInput=$('#fileInput'), dropzone=$('#dropzone'), loading=$('#loading'), statusEl=$('#status');
+let appData=null, activeCategory=null;
+const META={
+ watched:{label:'Video watch history',icon:'▶',color:'#35d9e8',aliases:['video browsing history','watch history','watched videos','view history','video history','browsing history']},
+ likes:{label:'Liked videos',icon:'♥',color:'#ff5d92',aliases:['like list','liked videos','like history','likes']},
+ comments:{label:'Comments',icon:'▤',color:'#f7df55',aliases:['comments','comment history','comment list']},
+ searches:{label:'Search history',icon:'⌕',color:'#a68aff',aliases:['search history','searches','search list']},
+ shares:{label:'Shares',icon:'↗',color:'#4be0ac',aliases:['share history','shares','shared videos']},
+ favorites:{label:'Favorites & saved',icon:'★',color:'#ff9b66',aliases:['favourite videos','favorite videos','favorites','favourites','favorite sounds','favorite effects','favorite hashtags','saved videos','collections']},
+ messages:{label:'Direct messages',icon:'✉',color:'#8fb8ff',aliases:['chat history','direct messages','messages','message history']},
+ followers:{label:'Followers',icon:'◎',color:'#e99cff',aliases:['followers','follower list']},
+ following:{label:'Following',icon:'＋',color:'#7de6c1',aliases:['following list','following']},
+ posts:{label:'Your posts',icon:'▣',color:'#ff8db7',aliases:['posts','posted videos','your videos']},
+ logins:{label:'Login history',icon:'⌑',color:'#ffc86b',aliases:['login history','login activity']},
+ purchases:{label:'Purchases & gifts',icon:'$',color:'#d1a6ff',aliases:['purchases','send gifts history','buy gifts history','order history','transaction history','income and wallet']},
+ interests:{label:'Ad interests',icon:'✧',color:'#a9e17a',aliases:['ad interests','interest categories']},
+ profile:{label:'Profile & settings',icon:'◉',color:'#c6c2d4',aliases:['profile information','profile info','user profile','account information','app settings','settings','profile']},
+ autofill:{label:'Autofill information',icon:'▤',color:'#c6c2d4',aliases:['autofill']},
+ blockList:{label:'Blocked accounts',icon:'⊘',color:'#ff9b82',aliases:['block list']},
+ status:{label:'App & device status',icon:'⌑',color:'#ffc86b',aliases:['device status','status']},
+ recentDeleted:{label:'Recently deleted posts',icon:'↶',color:'#ff8db7',aliases:['recently deleted posts','recent deleted posts']},
+ hashtags:{label:'Hashtags',icon:'#',color:'#a9e17a',aliases:['saved hashtags','hashtag']},
+ locationReviews:{label:'Location reviews',icon:'⌖',color:'#70d5ed',aliases:['location reviews']},
+ offActivity:{label:'Off-TikTok activity',icon:'↗',color:'#70d5ed',aliases:['off tiktok activity']},
+ live:{label:'LIVE activity',icon:'◉',color:'#ff6666',aliases:['live history','watch live history','go live history','livestream comment']},
+ shopping:{label:'TikTok Shop',icon:'◇',color:'#9fe0a8',aliases:['product browsing history','product reviews','shopping cart','returns and refunds','refunds','customer support history','order dispute history','vouchers','communication with shops']}
+};
+const norm=s=>String(s??'').replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase().replace(/[_-]+/g,' ').replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>new Intl.NumberFormat('en-US').format(n||0);
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(el._timer);el._timer=setTimeout(()=>el.classList.remove('show'),2600)}
+function setStatus(msg,error=false){statusEl.textContent=msg;statusEl.style.color=error?'#ff7da2':'var(--muted)'}
+function categoryFor(path){const p=norm(path);if(!p)return null;
+ // Check the longest aliases first, preventing broad names from stealing a better match.
+ const checks=[];for(const [id,m] of Object.entries(META))for(const a of m.aliases)checks.push([id,a]);
+ checks.sort((a,b)=>b[1].length-a[1].length);
+ for(const [id,a] of checks)if(p.includes(a))return id;
+ return null;
+}
+function slugLabel(s){return String(s||'Other data').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().replace(/^\w/,c=>c.toUpperCase())||'Other data'}
+function addRecords(out,id,records,path){if(!records.length)return;if(!out.categories[id]){out.categories[id]=[];out.labels[id]=META[id]?.label||slugLabel(path?.at(-1)||id.replace('extra:',''));}out.categories[id].push(...records)}
+function walkJson(node,path,out,seen=new WeakSet()){
+ if(node===null||typeof node!=='object')return;
+ if(seen.has(node))return;seen.add(node);
+ if(Array.isArray(node)){
+  const id=categoryFor(path.join(' '))||('extra:'+norm(path.at(-1)||'Other data'));
+  const useful=node.filter(v=>v!==null&&v!==undefined);
+  if(useful.length)addRecords(out,id,useful,path);
+  for(let i=0;i<useful.length;i++){const item=useful[i];if(item&&typeof item==='object')walkJson(item,[...path,`[${i}]`],out,seen);}
+  return;
+ }
+ const p=norm(path.join(' '));
+ const nodeCategory=categoryFor(p);
+ const hasScalar=Object.values(node).some(v=>v===null||['string','number','boolean'].includes(typeof v));
+ const sectionRoot=path.length<=4&&!path.some(part=>/^\[?\d+\]?$/.test(String(part)));
+ if((nodeCategory==='profile'||p.includes('profile information')||p.includes('user profile'))&&!out.profile)out.profile=node;
+ // TikTok exports some sections (profile, autofill, settings, device status) as plain key/value objects, not arrays.
+ if(sectionRoot&&nodeCategory&&hasScalar)addRecords(out,nodeCategory,[node],path);
+ // Preserve unfamiliar top-level sections too, rather than silently dropping object-only data.
+ if(sectionRoot&&!nodeCategory&&hasScalar&&path.length>1){const fallback='extra:'+norm(path.at(-1)||'other data');addRecords(out,fallback,[node],path);}
+ for(const [k,v] of Object.entries(node))walkJson(v,[...path,k],out,seen);
+}
+function parseTxt(text,out,source){
+ const trimmed=text.replace(/^\uFEFF/,'').trim();
+ out.rawSources.push({file:source,format:'TXT',data:trimmed});
+ let section='Other data',record={},count=0;
+ const knownHeader=line=>categoryFor(line)!==null;
+ const commit=()=>{if(Object.keys(record).length){const id=categoryFor(section)||('extra:'+norm(section));addRecords(out,id,[record],[section]);count++;record={};}};
+ const lines=trimmed.split(/\r?\n/);
+ for(const raw of lines){const line=raw.trim();if(!line){commit();continue;}
+  const m=line.match(/^([^:]{1,70}):\s*(.*)$/);
+  if(m){const key=m[1].trim(),value=m[2].trim();const nk=norm(key);
+   if((nk==='date'||nk==='time'||nk==='timestamp'||nk.includes('date time'))&&Object.keys(record).length&&Object.keys(record).some(x=>['date','time','timestamp'].includes(norm(x))))commit();
+   record[key]=value;continue;
+  }
+  if(knownHeader(line)||/^(your activity|profile and settings|likes and favourites|posts and profile|direct messages|activity)$/i.test(line)){commit();section=line;continue;}
+  if(Object.keys(record).length===0){section=line;continue;}
+  record.Description=(record.Description?record.Description+'\n':'')+line;
+ }
+ commit();
+ if(count===0&&trimmed){const id=categoryFor(source)||'extra:text file';addRecords(out,id,[{Content:trimmed}],[source]);}
+}
+function parseJsonText(text,out,source){const clean=text.replace(/^\uFEFF/,'').trim();try{const obj=JSON.parse(clean);out.rawSources.push({file:source,format:'JSON',data:obj});walkJson(obj,[source],out);}catch{parseTxt(clean,out,source);}}
+async function inflateRaw(bytes){
+ if(typeof DecompressionStream==='undefined')throw new Error('This browser cannot decompress ZIP entries. Extract the ZIP and upload the JSON/TXT files instead.');
+ try{const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(stream).arrayBuffer());}
+ catch(e){throw new Error('A ZIP entry uses a compression method this browser could not read. Extract the ZIP and upload the JSON/TXT files instead.');}
+}
+async function readZip(file,out){
+ const data=new Uint8Array(await file.arrayBuffer());const view=new DataView(data.buffer,data.byteOffset,data.byteLength);
+ let eocd=-1;for(let i=Math.max(0,data.length-65557);i<=data.length-22;i++){if(view.getUint32(i,true)===0x06054b50)eocd=i;}
+ if(eocd<0)throw new Error('That ZIP archive looks incomplete or invalid.');
+ const total=view.getUint16(eocd+10,true),centralOffset=view.getUint32(eocd+16,true);let ptr=centralOffset,readCount=0;
+ for(let n=0;n<total;n++){
+  if(ptr+46>data.length||view.getUint32(ptr,true)!==0x02014b50)break;
+  const method=view.getUint16(ptr+10,true),compressed=view.getUint32(ptr+20,true),nameLen=view.getUint16(ptr+28,true),extraLen=view.getUint16(ptr+30,true),commentLen=view.getUint16(ptr+32,true),localOffset=view.getUint32(ptr+42,true);
+  const name=new TextDecoder().decode(data.slice(ptr+46,ptr+46+nameLen));ptr+=46+nameLen+extraLen+commentLen;
+  if(name.endsWith('/')||name.includes('__MACOSX')||name.startsWith('.')||(!name.toLowerCase().endsWith('.json')&&!name.toLowerCase().endsWith('.txt')))continue;
+  if(localOffset+30>data.length||view.getUint32(localOffset,true)!==0x04034b50)continue;
+  const localName=view.getUint16(localOffset+26,true),localExtra=view.getUint16(localOffset+28,true),start=localOffset+30+localName+localExtra;
+  const compressedBytes=data.slice(start,start+compressed);let bytes;
+  if(method===0)bytes=compressedBytes;else if(method===8)bytes=await inflateRaw(compressedBytes);else continue;
+  const text=new TextDecoder('utf-8').decode(bytes);parseJsonText(text,out,name);readCount++;
+ }
+ if(readCount===0)throw new Error('No readable JSON or TXT files were found inside that ZIP. Extract it and choose the data files.');
+ return readCount;
+}
+async function importFiles(files){
+ if(!files?.length)return;loading.classList.add('show');setStatus('Reading your archive locally…');
+ const out={categories:{},labels:{},profile:null,files:[],rawSources:[],errors:[]};let readable=0;
+ try{
+  for(const file of files){const name=file.name||'data';out.files.push(name);const lower=name.toLowerCase();
+   if(lower.endsWith('.zip')){setStatus('Opening ZIP archive…');readable+=await readZip(file,out);}
+   else if(lower.endsWith('.json')||lower.endsWith('.txt')||file.type==='application/json'||file.type==='text/plain'){
+    const text=await file.text();parseJsonText(text,out,name);readable++;
+   }
+  }
+  const total=Object.values(out.categories).reduce((n,a)=>n+a.length,0);
+  if(!total&&!out.profile)throw new Error('I could not find recognizable TikTok records in these files. Try the original TikTok ZIP or upload its JSON/TXT files.');
+  out.filesRead=readable;appData=analyze(out);renderDashboard();loading.classList.remove('show');setStatus('');$('#landingView').classList.add('is-hidden');$('#dashboard').classList.remove('is-hidden');window.scrollTo({top:0,behavior:'smooth'});startStory();
+ }catch(err){loading.classList.remove('show');setStatus(err.message||'Could not read that file.',true);toast('Import could not be completed');}
+}
+function valuesDeep(obj,fn,depth=0){if(depth>8||obj==null)return; if(typeof obj!=='object')return;for(const [k,v] of Object.entries(obj)){if(fn(k,v))return v;const got=valuesDeep(v,fn,depth+1);if(got!==undefined&&got!==null)return got;}return undefined;}
+function findField(obj,aliases){const wanted=aliases.map(norm);return valuesDeep(obj,(k,v)=>wanted.includes(norm(k))&&v!==null&&v!==undefined&&typeof v!=='object');}
+function findDate(obj){const v=findField(obj,['Date','Date and time','Datetime','Timestamp','Create time','Created at','Watch date','Search date','Browsing date','Order date','Request date','Post date','Share date','Login date','Time']);if(v===undefined)return null;
+ if(typeof v==='number'||/^\d{10,13}$/.test(String(v).trim())){let n=Number(v);if(String(Math.trunc(n)).length<=10)n*=1000;const d=new Date(n);return Number.isNaN(d.getTime())?null:d;}
+ const d=new Date(String(v).trim());return Number.isNaN(d.getTime())?null:d;
+}
+function findText(obj,aliases){const v=findField(obj,aliases);if(v===undefined)return '';return String(v).trim();}
+function recordTitle(r){if(typeof r==='string'||typeof r==='number')return String(r);if(r&&r.file)return r.file;return findText(r,['Post title','Title','Search term','SearchTerm','Comment content','Comment','Content','Shared content','Username','Nickname','Product name','Name','From','Hashtag name','Description','Link','Video landing page link','Video link','URL','Value'])||'TikTok record';}
+function recordDateText(r){const d=findDate(r);return d?d.toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'';}
+function profileName(p){return findText(p,['Nickname','Display name','Username','Name','Unique ID','UniqueId','User name']);}
+function analyze(raw){
+ const cats=raw.categories,records=Object.values(cats).flat();const dated=records.map(r=>({r,d:findDate(r)})).filter(x=>x.d&&x.d.getFullYear()>2000&&x.d.getFullYear()<2100);
+ const counts={};for(const [id,a] of Object.entries(cats))counts[id]=a.length;
+ const monthCounts={},dayCounts={},hourCounts={};for(const {d} of dated){const mk=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;monthCounts[mk]=(monthCounts[mk]||0)+1;const dk=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;dayCounts[dk]=(dayCounts[dk]||0)+1;hourCounts[d.getHours()]=(hourCounts[d.getHours()]||0)+1;}
+ const topDay=Object.entries(dayCounts).sort((a,b)=>b[1]-a[1])[0]||null,peakHour=Object.entries(hourCounts).sort((a,b)=>b[1]-a[1])[0]||null;
+ const searches=(cats.searches||[]).map(r=>findText(r,['Search term','SearchTerm','Keyword','Query','Content','Title'])||recordTitle(r)).filter(Boolean);
+ const searchCounts={};for(const s of searches){const key=s.trim().toLowerCase();if(key)searchCounts[key]=(searchCounts[key]||0)+1;}
+ const topSearches=Object.entries(searchCounts).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const dates=dated.map(x=>x.d.getTime()).sort((a,b)=>a-b);const profile=raw.profile||{};
+ let persona='The Curious Scroller',detail='Curious about a little bit of everything. Your TikTok data shows a mix of activity.';
+ const watched=counts.watched||0,likes=counts.likes||0,favs=counts.favorites||0,messages=counts.messages||0,searchCount=counts.searches||0;
+ if(peakHour&&Number(peakHour[0])>=21) {persona='The Night Owl';detail='Your TikTok activity peaks late. The For You page knows your bedtime is flexible.';}
+ if(searchCount>0&&searchCount>=Math.max(watched,likes,favs,messages)){persona='The Search Detective';detail='You do not just scroll — you investigate. One curiosity leads to the next.';}
+ if(favs>likes&&favs>watched/2){persona='The Curator';detail='When you find something worth keeping, you save it. Your taste has its own archive.';}
+ if(messages>watched&&messages>likes){persona='The Social Spark';detail='TikTok is a group activity for you. The best clips are the ones you pass along.';}
+ if(watched>0&&watched>=Math.max(likes,searchCount,favs,messages)*2){persona='The Scroll Specialist';detail='You are here for the next clip, the next rabbit hole and the next unexpected discovery.';}
+ return {...raw,counts,total:records.length,datedCount:dated.length,monthCounts,dayCounts,hourCounts,topDay,peakHour,topSearches,firstDate:dates.length?new Date(dates[0]):null,lastDate:dates.length?new Date(dates.at(-1)):null,persona,personaDetail:detail,username:profileName(profile)};
+}
+function count(id){return appData.counts[id]||0;}
+const LABELS={watched:'Videos watched',likes:'Videos liked',comments:'Comments',searches:'Searches',shares:'Shares',favorites:'Favorites',messages:'Messages',followers:'Followers',following:'Following',posts:'Your posts'};
+const ICONS={watched:'▶',likes:'♥',comments:'▤',searches:'⌕',shares:'↗',favorites:'★',messages:'✉',followers:'◎',following:'＋',posts:'▣'};
+let storySlides=[],storyIndex=0;
+function dateRangeLabel(){
+ if(!appData.firstDate||!appData.lastDate)return 'Based on the records included in your export';
+ const a=appData.firstDate.toLocaleDateString(undefined,{month:'long',year:'numeric'}),b=appData.lastDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ return a===b?a:`${a} — ${b}`;
+}
+function categoryItems(){return Object.entries(appData.categories).filter(([,a])=>a.length).sort((a,b)=>b[1].length-a[1].length).map(([id,records])=>({id,records:records.length,label:META[id]?.label||appData.labels[id]||slugLabel(id.replace('extra:','')),icon:META[id]?.icon||'▤',color:META[id]?.color||'#aaa'}));}
+function topMonth(){return Object.entries(appData.monthCounts).sort((a,b)=>b[1]-a[1])[0]||null;}
+function prettyMonth(key){const [y,m]=key.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString(undefined,{month:'long',year:'numeric'});}
+function hourLabel(hour){const h=Number(hour);if(!Number.isFinite(h))return '';return new Date(2020,0,1,h).toLocaleTimeString(undefined,{hour:'numeric'});}
+function buildStory(){
+ const items=categoryItems(),top=items[0]||null;
+ const slides=[{type:'cover'},{type:'total'}];
+ if(top)slides.push({type:'mainCategory',top});
+ // Individual headline reveals keep the pace intentional and avoid presenting every metric together.
+ const featureMetrics=[
+  ['watched','accent-cyan','THE FOR YOU RABBIT HOLE','You watched a lot more than you might remember.','Every recorded video view added another little chapter to your year.'],
+  ['likes','accent-pink','A LITTLE LOVE GOES A LONG WAY','You showed some videos a lot of love.','Those likes are the things that made you stop scrolling and tap twice.'],
+  ['favorites','accent-gold','THE ONES WORTH KEEPING','Some videos made the favorites list.','Not every scroll is temporary. Some clips earned a place in your collection.'],
+  ['comments','accent-violet','YOU HAD SOMETHING TO SAY','You joined the conversation.','A comment here, a thought there — your year was not just watching from the sidelines.'],
+  ['shares','accent-cyan','GOOD THINGS GET SHARED','You passed videos along.','Some moments were too good to keep to yourself.']
+ ];
+ for(const [id,theme,kicker,title,copy] of featureMetrics){const val=count(id);if(val>0)slides.push({type:'metric',id,val,theme,kicker,title,copy});}
+ if(appData.topSearches.length)slides.push({type:'search'});
+ if(Object.keys(appData.monthCounts).length)slides.push({type:'months'});
+ if(appData.topDay)slides.push({type:'peak'});
+ slides.push({type:'persona'});
+ if(items.length>1)slides.push({type:'ranking'});
+ slides.push({type:'final'});
+ return slides;
+}
+function renderDashboard(){
+ storySlides=buildStory();storyIndex=0;
+}
+function countUp(el){
+ const target=Number(el.dataset.count||0),duration=1900,start=performance.now();
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(target);return;}
+ const tick=now=>{const t=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-t,5);el.textContent=fmt(Math.round(target*ease));if(t<1)requestAnimationFrame(tick);};
+ requestAnimationFrame(tick);
+}
+function stageFrame(kicker,title,copy,body,theme=''){
+ return `<article class="slide-card ${theme}"><div class="slide-kicker">${kicker}</div><h1 class="slide-title">${title}</h1>${copy?`<p class="slide-copy">${copy}</p>`:''}${body||''}</article>`;
+}
+function renderSlide(slide){
+ const range=dateRangeLabel(),cats=categoryItems(),top=cats[0];
+ if(slide.type==='cover'){
+  const who=appData.username?`Made for ${esc(appData.username)} · `:'';
+  return `<article class="slide-card cover"><div class="slide-kicker">YOUR TIKTOK YEAR, REPLAYED</div><h1 class="slide-title">Your year had a <span class="gradient-text">soundtrack.</span><br>Let's see the numbers.</h1><p class="slide-copy">${who}${esc(range)}. Every like, search, save and late-night rabbit hole has a place in this recap.</p><div class="teaser-line">A few surprises are waiting inside</div><div class="slide-stamp">✦ Your personal year in review</div><span class="hero-spark one">✦</span><span class="hero-spark two">✧</span><span class="hero-spark three">✦</span></article>`;
+ }
+ if(slide.type==='total'){
+  return stageFrame('THE BIG PICTURE','First, just how much of your year was on TikTok?',`Your archive covers ${esc(range)}. Let's start with the number that brings it all together.`, `<div class="number-glow"></div><div class="slide-main-number count-up" data-count="${appData.total}">0</div><div class="number-caption">recorded moments found in your download — across <strong>${fmt(cats.length)}</strong> data categories.</div><div class="slide-stamp">✦ The year in one number</div>`);
+ }
+ if(slide.type==='mainCategory'){
+  const item=slide.top;
+  return stageFrame('YOUR BIGGEST CHAPTER','There was one thing you did more than anything else.',`When we line up everything TikTok included, one category rises to the top.`, `<div class="big-category"><div class="big-category-icon" style="color:${item.color}">${item.icon}</div><div><div class="big-category-name">${esc(item.label)}</div><div class="big-category-count"><span class="count-up" data-count="${item.records}">0</span> recorded entries</div></div></div><div class="slide-stamp">#1 in your activity</div>`,'accent-violet');
+ }
+ if(slide.type==='metric'){
+  return stageFrame(slide.kicker,slide.title,slide.copy,`<div class="number-glow"></div><div class="slide-main-number count-up" data-count="${slide.val}">0</div><div class="number-caption">${esc(LABELS[slide.id]||slide.id)} recorded in your TikTok export.</div><div class="slide-stamp">✦ One more piece of your year</div>`,slide.theme);
+ }
+ if(slide.type==='search'){
+  const [term,n]=appData.topSearches[0],others=appData.topSearches.slice(1,5);
+  return stageFrame('THE CURIOSITY AWARD','One search kept pulling you back.',`We counted the phrases in your search history. The most repeated one was…`, `<div class="search-reveal"><div class="search-term">“${esc(term)}”</div><div class="search-count"><span class="count-up" data-count="${n}">0</span> searches · your most repeated query</div>${others.length?`<div class="search-runner">${others.map(([t,c],i)=>`<div class="search-chip" style="--delay:${i*.16}s"><strong>#${i+2}</strong>${esc(t)} <span>· ${fmt(c)}×</span></div>`).join('')}</div>`:''}</div><div class="slide-bottom-note">Only search terms present in the downloaded archive are included.</div>`,'accent-violet');
+ }
+ if(slide.type==='months'){
+  const entries=Object.entries(appData.monthCounts).sort((a,b)=>a[0].localeCompare(b[0])).slice(-12),max=Math.max(...entries.map(x=>x[1]),1),best=topMonth();
+  const bars=entries.map(([k,v],i)=>`<div class="month-col ${best&&best[0]===k?'best':''}"><div class="month-track"><div class="month-bar" style="--bar-height:${Math.max(3,v/max*100)}%;--delay:${i*.055}s" title="${fmt(v)} entries"></div></div><div class="month-label">${new Date(Number(k.slice(0,4)),Number(k.slice(5))-1,1).toLocaleDateString(undefined,{month:'short'})}</div></div>`).join('');
+  return stageFrame('THE RHYTHM OF YOUR YEAR','Your activity had a peak season.',`Some months were quieter. Others? The bars tell the story.`, `<div class="chart-wrap"><div class="chart-months">${bars}</div><div class="chart-highlight">Your busiest month was <strong>${best?esc(prettyMonth(best[0])):'—'}</strong> with <strong>${best?fmt(best[1]):'0'}</strong> dated records.</div></div>`,'accent-cyan');
+ }
+ if(slide.type==='peak'){
+  const d=new Date(slideDate(appData.topDay[0]));
+  const hour=appData.peakHour?hourLabel(appData.peakHour[0]):'';
+  return stageFrame('THE DAY THAT STOOD OUT','One day was busier than all the rest.',`Out of the dates found in your download, this one had the most recorded activity.`, `<div class="number-glow"></div><div class="slide-main-number" style="font-size:clamp(42px,8vw,94px);letter-spacing:-.055em">${esc(d.toLocaleDateString(undefined,{month:'long',day:'numeric'}))}</div><div class="number-caption"><strong class="count-up" data-count="${appData.topDay[1]}">0</strong> recorded entries on your busiest day.${hour?` Your most active hour overall was around <strong>${esc(hour)}</strong>.`:''}</div><div class="slide-stamp">✦ A date worth remembering</div>`,'accent-gold');
+ }
+ if(slide.type==='persona'){
+  return stageFrame('YOUR TIKTOK PERSONALITY','If your TikTok year had a personality…',`Based on the activity patterns that were available in your archive, this is your TikTok energy.`, `<div class="persona-display"><div class="persona-label">YOUR TIKTOK PERSONA</div><div class="persona-name">${esc(appData.persona)}</div><div class="persona-description">${esc(appData.personaDetail)}</div></div><div class="slide-bottom-note">A playful interpretation of the exported activity — not an official TikTok label.</div>`,'accent-pink');
+ }
+ if(slide.type==='ranking'){
+  const list=cats.slice(0,Math.min(8,cats.length)),max=list[0]?.records||1;
+  return stageFrame('THE FINAL RANKING','Here is what your year was made of.',`Every category found in your export, ranked by the number of recorded entries.`, `<div class="rank-reveal-list">${list.map((item,i)=>`<div class="rank-reveal-row" style="--delay:${i*.13}s"><div class="rank-badge">${String(i+1).padStart(2,'0')}</div><div><div class="rank-name">${esc(item.label)}</div><div class="rank-track"><div class="rank-fill" style="--rank-width:${item.records/max*100}%"></div></div></div><div class="rank-value">${fmt(item.records)}</div></div>`).join('')}</div><div class="slide-bottom-note">The complete category list and original records are waiting in your final recap.</div>`,'accent-violet');
+ }
+ if(slide.type==='final')return renderFinalSummary();
+ return '';
+}
+function slideDate(ymd){const [y,m,d]=ymd.split('-').map(Number);return new Date(y,m-1,d,12,0,0);}
+function renderFinalSummary(){
+ const cats=categoryItems(),top=cats[0],topSearch=appData.topSearches[0],best=topMonth();
+ const datePeak=appData.topDay?slideDate(appData.topDay[0]).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'}):'No date available';
+ const highlights=`<div class="final-section"><div class="final-section-head"><div><h2 class="final-section-title">Your standout moments</h2><p class="final-section-copy">The little details that made this year yours.</p></div></div><div class="final-highlights"><article class="highlight-card"><div class="highlight-label">Your #1 category</div><div class="highlight-value">${top?esc(top.label):'—'}</div><div class="highlight-note">${top?fmt(top.records)+' records':'No category data found'}</div></article><article class="highlight-card"><div class="highlight-label">Your top search</div><div class="highlight-value">${topSearch?esc(topSearch[0]):'No searches found'}</div><div class="highlight-note">${topSearch?fmt(topSearch[1])+' times searched':'Search history was not in this export'}</div></article><article class="highlight-card"><div class="highlight-label">Busiest day</div><div class="highlight-value">${esc(datePeak)}</div><div class="highlight-note">${appData.topDay?fmt(appData.topDay[1])+' dated entries':'The export had no usable dates'}</div></article></div></div>`;
+ const categoryCards=cats.map((item,i)=>`<button class="final-category" type="button" data-category="${esc(item.id)}" style="--i:${Math.min(i,20)}"><span class="final-cat-icon" style="color:${item.color}">${item.icon}</span><span class="final-cat-text"><span class="final-cat-name">${esc(item.label)}</span><span class="final-cat-count">${fmt(item.records)} <small style="font-size:9px;color:#9d95a9;font-weight:800">RECORDS</small></span></span><span class="final-cat-arrow">›</span></button>`).join('');
+ const sourceCard=`<button class="final-category" type="button" data-category="__rawSource"><span class="final-cat-icon">{ }</span><span class="final-cat-text"><span class="final-cat-name">Complete source files</span><span class="final-cat-count">${fmt(appData.rawSources.length)} <small style="font-size:9px;color:#9d95a9;font-weight:800">FILES</small></span></span><span class="final-cat-arrow">›</span></button>`;
+ return `<section class="final-summary"><div class="final-hero"><div class="final-kicker">YOUR YEAR, ALL WRAPPED UP</div><h1 class="final-title">And that's your year.</h1><p class="final-subtitle">${appData.username?`A recap made for ${esc(appData.username)} · `:''}${esc(dateRangeLabel())}. Here's everything in one clear place, with every category ready to explore.</p><div class="final-stats"><div class="final-stat" style="--delay:0s"><div class="final-stat-label">Total records</div><div class="final-stat-value count-up" data-count="${appData.total}">0</div></div><div class="final-stat" style="--delay:.1s"><div class="final-stat-label">Data categories</div><div class="final-stat-value count-up" data-count="${cats.length}">0</div></div><div class="final-stat" style="--delay:.2s"><div class="final-stat-label">Dated records</div><div class="final-stat-value count-up" data-count="${appData.datedCount}">0</div></div></div></div>${highlights}<div class="final-section"><div class="final-section-head"><div><h2 class="final-section-title">All your TikTok data</h2><p class="final-section-copy">Every category we found. Select any one to search, inspect and export its records.</p></div></div><div class="final-category-grid">${categoryCards}${sourceCard}</div></div><div class="final-bottom"><p class="final-bottom-note">Your file was processed in this browser. Nothing was uploaded. You can export a copy of the parsed data or load another TikTok archive.</p><div class="final-buttons"><button class="nav-btn" id="replayStory" type="button">↻ Replay recap</button><button class="nav-btn next" id="finalNewFile" type="button">New file <span class="arrow">→</span></button></div></div></section>`;
+}
+function kickAnimations(container){
+ container.querySelectorAll('.count-up').forEach(el=>countUp(el));
+ const chart=container.querySelector('.chart-months');if(chart)requestAnimationFrame(()=>chart.classList.add('play'));
+}
+function updateNavigation(){
+ const total=storySlides.length,step=storyIndex+1,last=storyIndex===total-1;
+ $('#storyStep').textContent=`CHAPTER ${step} / ${total}`;
+ $('#storyProgressFill').style.width=`${step/total*100}%`;
+ $('#prevSlide').disabled=storyIndex===0;
+ $('#nextSlide').innerHTML=last?'':'Next <span class="arrow">→</span>';
+ $('#nextSlide').classList.toggle('is-hidden',last);
+ $('#storyNav').classList.toggle('is-hidden',last);
+ $('#navHint').textContent=last?'Your recap is complete':'Take your time · Nothing moves ahead on its own';
+}
+function showSlide(index){
+ storyIndex=Math.max(0,Math.min(index,storySlides.length-1));
+ const slide=storySlides[storyIndex],stage=$('#storyStage');
+ stage.innerHTML=renderSlide(slide);
+ updateNavigation();
+ kickAnimations(stage);
+ if(slide.type==='final'){
+  stage.querySelectorAll('.final-category').forEach(btn=>btn.addEventListener('click',()=>openCategory(btn.dataset.category)));
+  $('#replayStory').addEventListener('click',()=>showSlide(0));
+  $('#finalNewFile').addEventListener('click',reset);
+ }
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function startStory(){showSlide(0);}
+function nextSlide(){if(storyIndex<storySlides.length-1)showSlide(storyIndex+1);}
+function previousSlide(){if(storyIndex>0)showSlide(storyIndex-1);}
+function allKeys(records){const keys=new Set();for(const r of records.slice(0,200))if(r&&typeof r==='object'&&!Array.isArray(r))Object.keys(r).forEach(k=>keys.add(k));return [...keys].slice(0,30);}
+function flattenRecord(r){if(typeof r==='string'||typeof r==='number')return String(r);try{return JSON.stringify(r,null,2)}catch{return String(r)}}
+function openCategory(id){activeCategory=id;const records=id==='__rawSource'?(appData.rawSources||[]):(appData.categories[id]||[]),label=id==='__rawSource'?'Complete source files':(META[id]?.label||appData.labels[id]||slugLabel(id.replace('extra:','')));$('#dataModalTitle').textContent=label;$('#dataModalSub').textContent=`${fmt(records.length)} records · Select a record to inspect its full content` ;$('#recordSearch').value='';renderRecordList();$('#dataModal').classList.add('open');document.body.style.overflow='hidden';}
+function getActiveRecords(){return activeCategory==='__rawSource'?(appData.rawSources||[]):(appData.categories[activeCategory]||[]);}
+function renderRecordList(){const records=getActiveRecords(),q=norm($('#recordSearch').value);const filtered=records.filter(r=>!q||norm(recordTitle(r)+' '+recordDateText(r)+' '+flattenRecord(r)).includes(q));const limit=filtered.slice(0,500);$('#recordList').innerHTML=limit.length?limit.map(r=>{const title=recordTitle(r),date=recordDateText(r),raw=flattenRecord(r);return `<div class="record-item"><div class="record-top"><div class="record-title">${esc(title)}</div><div class="record-date">${esc(date)}</div></div><details><summary class="record-details">View full record</summary><pre class="record-raw">${esc(raw)}</pre></details></div>`;}).join(''):'<div class="empty-note">No records match this search.</div>';if(filtered.length>500)$('#recordList').insertAdjacentHTML('beforeend',`<div class="empty-note">Showing the first 500 of ${fmt(filtered.length)} matching records. Narrow your search to see a smaller set.</div>`);}
+function downloadBlob(content,name,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);}
+function csvEscape(v){return '"'+String(v??'').replace(/"/g,'""')+'"';}
+function downloadCategoryCsv(){const rows=getActiveRecords();const keys=allKeys(rows);const columns=keys.length?keys:['Record'];const lines=[columns.map(csvEscape).join(',')];for(const r of rows){if(r&&typeof r==='object'&&!Array.isArray(r))lines.push(columns.map(k=>csvEscape(typeof r[k]==='object'?JSON.stringify(r[k]):r[k])).join(','));else lines.push(csvEscape(r));}downloadBlob('\uFEFF'+lines.join('\r\n'),`tiktok-${activeCategory.replace(/[^a-z0-9-]/gi,'-')}.csv`,'text/csv;charset=utf-8');}
+function summaryObject(){return {generatedAt:new Date().toISOString(),username:appData.username||null,files:appData.files,filesRead:appData.filesRead,totalRecords:appData.total,datedRecords:appData.datedCount,dateRange:appData.firstDate?{from:appData.firstDate.toISOString(),to:appData.lastDate.toISOString()}:null,persona:{name:appData.persona,description:appData.personaDetail},counts:Object.fromEntries(Object.entries(appData.categories).map(([id,arr])=>[appData.labels[id]||META[id]?.label||id,arr.length])),topSearches:appData.topSearches.map(([term,count])=>({term,count})),peakDay:appData.topDay?{date:appData.topDay[0],records:appData.topDay[1]}:null};}
+function reset(){appData=null;storySlides=[];storyIndex=0;fileInput.value='';loading.classList.remove('show');setStatus('');$('#dashboard').classList.add('is-hidden');$('#landingView').classList.remove('is-hidden');window.scrollTo({top:0,behavior:'smooth'});}
+// File selection, drag-and-drop, and report interactions.
+$('#dropzone').addEventListener('click',()=>fileInput.click());
+$('#dropzone').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fileInput.click();}});
+fileInput.addEventListener('change',e=>importFiles([...e.target.files]));
+['dragenter','dragover'].forEach(ev=>$('#dropzone').addEventListener(ev,e=>{e.preventDefault();$('#dropzone').classList.add('drag');}));
+['dragleave','drop'].forEach(ev=>$('#dropzone').addEventListener(ev,e=>{e.preventDefault();$('#dropzone').classList.remove('drag');}));
+$('#dropzone').addEventListener('drop',e=>{const fs=[...e.dataTransfer.files];if(fs.length)importFiles(fs);});
+$('#resetData').addEventListener('click',reset);
+$('#nextSlide').addEventListener('click',nextSlide);$('#prevSlide').addEventListener('click',previousSlide);
+function closeDataModal(){$('#dataModal').classList.remove('open');document.body.style.overflow='';}
+$('#dataModalClose').addEventListener('click',closeDataModal);
+$('#dataModal').addEventListener('click',e=>{if(e.target===$('#dataModal'))closeDataModal();});
+$('#recordSearch').addEventListener('input',renderRecordList);
+$('#downloadCategory').addEventListener('click',downloadCategoryCsv);
+$('#exportData').addEventListener('click',()=>downloadBlob(JSON.stringify({summary:summaryObject(),categories:appData.categories,labels:appData.labels,sourceFiles:appData.rawSources},null,2),'tiktok-wrapped-all-data.json','application/json'));
+document.addEventListener('keydown',e=>{if($('#dataModal').classList.contains('open')&&e.key==='Escape')closeDataModal();else if(!$('#dashboard').classList.contains('is-hidden')&&!$('#dataModal').classList.contains('open')&&e.key==='ArrowRight')nextSlide();else if(!$('#dashboard').classList.contains('is-hidden')&&!$('#dataModal').classList.contains('open')&&e.key==='ArrowLeft')previousSlide();});
+})();
+
+</script>
+</body>
+</html>
